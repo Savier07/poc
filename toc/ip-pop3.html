@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>three sandboxed popups</title></head>
+<body>
+<p>Click the three buttons quickly, one after another (come back to this tab after each popup).</p>
+<p>A: savier07.github.io</p>
+<iframe sandbox="allow-scripts allow-popups" width="420" height="60" srcdoc="<button onclick=&quot;window.open('https://savier07.github.io/poc/toc/ip-popchild.html?n=A')&quot;>A: popup on savier07.github.io</button>"></iframe>
+<p>B: savier07.github.io again (a second sandboxed document)</p>
+<iframe sandbox="allow-scripts allow-popups" width="420" height="60" srcdoc="<button onclick=&quot;window.open('https://savier07.github.io/poc/toc/ip-popchild.html?n=B')&quot;>B: popup on savier07.github.io</button>"></iframe>
+<p>C: htmlpreview.github.io (a different site)</p>
+<iframe sandbox="allow-scripts allow-popups" width="420" height="60" srcdoc="<button onclick=&quot;window.open('https://htmlpreview.github.io/?https://github.com/Savier07/poc/blob/main/toc/ip-popchild.html')&quot;>C: popup on htmlpreview.github.io</button>"></iframe>
+</body></html>
