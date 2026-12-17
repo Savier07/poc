@@ -1,0 +1,9 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>two sandboxed popups</title></head>
+<body>
+<p>Click both buttons. Each opens a sandboxed popup on a different site.</p>
+<p>Site 1: savier07.github.io</p>
+<iframe sandbox="allow-scripts allow-popups" width="420" height="60" srcdoc="<button onclick=&quot;window.open('https://savier07.github.io/poc/toc/ip-popchild.html')&quot;>popup on savier07.github.io</button>"></iframe>
+<p>Site 2: raw.githack.com</p>
+<iframe sandbox="allow-scripts allow-popups" width="420" height="60" srcdoc="<button onclick=&quot;window.open('https://raw.githack.com/Savier07/poc/main/toc/ip-popchild.html')&quot;>popup on raw.githack.com</button>"></iframe>
+</body></html>
