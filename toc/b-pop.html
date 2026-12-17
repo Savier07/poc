@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>B experiment: sandboxed popup (savier07.github.io)</title></head>
+<body>
+<p>B experiment: sandboxed popup (savier07.github.io)</p>
+<p>Click the button inside the box. It opens a popup from a sandboxed frame, so the popup is a sandboxed top-level page.</p>
+<iframe id="f" sandbox="allow-scripts allow-popups" width="420" height="80"></iframe>
+<script>
+var run = new URLSearchParams(location.search).get("run") || "none";
+var child = "https://savier07.github.io/poc/toc/b-popchild.html?run=" + encodeURIComponent(run);
+document.getElementById("f").srcdoc = '<button onclick="window.open(\'' + child + '\')">open sandboxed popup</button>';
+</script>
+</body></html>
