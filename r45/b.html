@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>r45 site B</title>
+<style>body{font:15px system-ui;margin:2em}code{background:#eee;padding:2px 4px}</style>
+<h1>Site B</h1>
+<p>Observer: <code id=o></code></p>
+<p>img: <code id=i>sent</code></p>
+<p>WebAuthn rpId check: <code id=w>running</code></p>
+<script>
+// Observer host (no scheme): from the URL fragment, e.g. ...B.html#abc-def.trycloudflare.com
+const O = decodeURIComponent((location.hash || '#').slice(1)).replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+document.getElementById('o').textContent = O || '(missing: add #<observer host> to the URL)';
+if (O) {
+  // Control: an ordinary subresource of this tab (uses this tab's Tor circuit).
+  new Image().src = 'https://' + O + '/img-B-' + Date.now();
+  // Test: rpId is a domain this page does not own, so the browser itself fetches https://O/.well-known/webauthn.
+  navigator.credentials.get({publicKey: {rpId: O, challenge: new Uint8Array(16), allowCredentials: [], timeout: 5000}})
+    .then(() => document.getElementById('w').textContent = 'resolved (unexpected)',
+          e => document.getElementById('w').textContent = 'rejected: ' + e.name + ' (expected SecurityError, no browser UI)');
+}
+</script>
