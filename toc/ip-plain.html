@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>1 plain</title></head>
+<body>
+<p>1. Plain page (savier07.github.io, not sandboxed)</p>
+<p id="ip">checking...</p>
+<script>
+var o = String(self.origin);
+function show(t) { document.getElementById("ip").textContent = t; }
+function get(u, next) {
+  fetch(u, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+    show("self.origin=" + o + "  exit IP=" + j.ip);
+  }, function () { if (next) { get(next, null); } else { show("self.origin=" + o + "  IP lookup FAILED"); } });
+}
+get("https://api.ipify.org?format=json", "https://api64.ipify.org?format=json");
+</script>
+</body></html>
